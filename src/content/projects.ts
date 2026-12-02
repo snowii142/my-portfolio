@@ -206,23 +206,23 @@ export const projects: Project[] = [
       cover: {
         alt: 'Price maintenance screen with buying-price revisions for one part in THB and USD',
         caption:
-          "Price maintenance: every buying-price revision for a part, in THB and USD. Recreated from the project's screens and wireframes with sample data.",
+          'Price maintenance: every buying-price revision for a part, in THB and USD.',
       },
       shots: [
         {
           alt: 'Domestic selling price simulation: upload or select target parts, then run the simulation',
           caption:
-            "Price simulation: pick target parts by upload or filter, then simulate the new selling prices. Recreated from the project's screens and wireframes with sample data.",
+            'Price simulation: pick target parts by upload or filter, then simulate the new selling prices.',
         },
         {
           alt: 'Submit and approval queue with job numbers, revisions, part counts and status',
           caption:
-            "Submit and approve: price jobs wait here with their revision and part count until approved or rejected. Recreated from the project's screens and wireframes with sample data.",
+            'Submit and approve: price jobs wait here with their revision and part count until approved or rejected.',
         },
         {
           alt: 'On-demand Excel download monitor listing generated reports and their status',
           caption:
-            "Report monitor: on-demand Excel reports, their generation status and downloads. Recreated from the project's screens and wireframes with sample data.",
+            'Report monitor: on-demand Excel reports, their generation status and downloads.',
         },
       ],
     },
