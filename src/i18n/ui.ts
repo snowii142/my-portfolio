@@ -30,7 +30,7 @@ export const t = {
     title: 'Experience',
     education: 'Education',
     educationText:
-      'High Vocational Certificate in Information Technology, Eastern Technological College, 2019 to 2021, GPA 3.83',
+      'Bachelor’s Degree in Information Technology, Bangkok Suvarnabhumi University (BSU). Currently studying (Special Program), expected graduation 2028.',
     languages: 'Languages',
     languagesText: 'Thai (native), English (intermediate)',
   },
