@@ -1,53 +1,52 @@
+import Image from 'next/image';
 import { profile } from '@/content/profile';
 import { t } from '@/i18n/ui';
-import { MediaFrame } from '@/components/Media';
 import { RevealGroup, RevealItem } from '@/components/motion';
-import { Container, PinIcon, SectionTitle } from '@/components/ui';
+import { Container } from '@/components/ui';
 
+/** A statement sentence, then the longer story. */
 export function About() {
   return (
-    <section aria-labelledby="about" className="py-20 sm:py-28">
+    <section
+      aria-labelledby="about"
+      className="relative isolate py-24 sm:py-36"
+    >
+      <div aria-hidden="true" className="space-sky">
+        <div className="space-glow glow-indigo top-[5%] left-[-12%] h-[80%] w-[55%]" />
+      </div>
       <Container>
+        <h2 id="about" className="sr-only">
+          {t.about.title}
+        </h2>
         <RevealGroup>
           <RevealItem>
-            <SectionTitle id="about" title={t.about.title} />
+            <p className="text-[clamp(2rem,4.6vw,4.5rem)] leading-[1.08] tracking-[-0.045em] text-pretty">
+              I’m {profile.shortName}{' '}
+              <span className="relative inline-block size-[0.95em] translate-y-[0.12em] overflow-hidden rounded-full bg-accent align-baseline">
+                <Image
+                  src={profile.portraitPath}
+                  alt={t.hero.portraitAlt}
+                  fill
+                  sizes="96px"
+                  className="object-cover object-[50%_20%]"
+                />
+              </span>{' '}
+              — a {profile.role.toLowerCase()} in{' '}
+              {profile.location.split(',').pop()?.trim()}. {profile.headline}
+            </p>
           </RevealItem>
-          <RevealItem
-            variant="scale"
-            className="mx-auto grid max-w-5xl items-center gap-8 rounded-3xl bg-surface p-4 shadow-card ring-1 ring-line sm:p-6 md:grid-cols-[280px_1fr] md:gap-12 lg:p-8"
-          >
-            <figure className="mx-auto w-full max-w-70">
-              <MediaFrame
-                src={profile.portraitPath}
-                alt={t.hero.portraitAlt}
-                pendingLabel={t.image.portraitPending}
-                ratio="aspect-[4/5]"
-                sizes="280px"
-                position="object-[50%_25%]"
-                className="rounded-[18px]"
-              />
-            </figure>
-            <div className="flex flex-col gap-5 pb-2 md:pb-0">
-              <p className="text-lg font-semibold tracking-[-0.01em]">
-                {profile.name}
-                <span className="block text-sm font-normal text-muted">
-                  {profile.role}
-                </span>
+        </RevealGroup>
+        <RevealGroup
+          stagger={0.1}
+          className="mt-16 grid gap-6 sm:mt-24 md:ml-[50%] md:grid-cols-2 md:gap-8"
+        >
+          {profile.about.map((paragraph) => (
+            <RevealItem key={paragraph}>
+              <p className="leading-relaxed text-muted text-pretty">
+                {paragraph}
               </p>
-              {profile.about.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="max-w-[62ch] leading-relaxed text-ink-soft text-pretty"
-                >
-                  {paragraph}
-                </p>
-              ))}
-              <p className="flex items-center gap-2 text-sm text-muted">
-                <PinIcon />
-                {profile.location}
-              </p>
-            </div>
-          </RevealItem>
+            </RevealItem>
+          ))}
         </RevealGroup>
       </Container>
     </section>

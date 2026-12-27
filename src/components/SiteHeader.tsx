@@ -1,56 +1,62 @@
 import Link from 'next/link';
 import { profile } from '@/content/profile';
+import { projects } from '@/content/projects';
 import { t } from '@/i18n/ui';
-import { ThemeToggle } from '@/components/ThemeToggle';
 import { ArrowUpRight } from '@/components/ui';
 
 const links = [
-  { href: '/#work', label: t.nav.work },
+  { href: '/#work', label: t.nav.work, count: projects.length },
   { href: '/#experience', label: t.nav.experience },
+  { href: '/#skills', label: t.nav.skills },
   { href: '/#about', label: t.nav.about },
   { href: '/#contact', label: t.nav.contact },
 ];
 
+/** Top bar laid over the page's first screen; it scrolls away with it. */
 export function SiteHeader() {
   return (
-    <header className="sticky top-3 z-40 flex justify-center px-3 pt-3 sm:top-4 sm:pt-4">
-      <div className="flex items-center gap-1 rounded-full bg-surface/85 py-1.5 pr-1.5 pl-4 shadow-card ring-1 ring-line backdrop-blur-md">
+    <header className="pointer-events-none absolute inset-x-0 top-0 z-40 text-white">
+      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-6 px-5 py-5 sm:px-10 sm:py-7">
         <Link
           href="/#top"
-          className="mr-2 flex items-center gap-2 text-sm font-medium tracking-tight"
+          className="pointer-events-auto flex items-baseline gap-2.5 text-[15px] tracking-tight"
           aria-label={`${profile.name}, ${t.nav.home}`}
         >
-          <span aria-hidden="true" className="font-mono text-[13px] text-muted">
-            {'{'}
-            <span className="text-ink">ps</span>
-            {'}'}
+          <span aria-hidden="true" className="font-mono text-sm">
+            {'{ps}'}
           </span>
-          <span className="hidden sm:inline">{profile.shortName}</span>
+          <span className="hidden sm:inline">{profile.name}</span>
         </Link>
-        <nav aria-label="Sections">
-          <ul className="hidden items-center md:flex">
-            {links.map((link) => (
-              <li key={link.href}>
+        <nav aria-label="Sections" className="pointer-events-auto">
+          <ul className="flex items-center gap-5 text-[15px] sm:gap-9">
+            {links.map((link, i) => (
+              <li key={link.href} className={i === 0 || i === 4 ? '' : 'hidden md:block'}>
                 <Link
                   href={link.href}
-                  className="rounded-full px-3 py-1.5 text-[13px] text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+                  className="relative opacity-80 transition-opacity hover:opacity-100"
                 >
                   {link.label}
+                  {link.count !== undefined && (
+                    <sup className="ml-1 font-mono text-[10px] opacity-70">
+                      ({link.count})
+                    </sup>
+                  )}
                 </Link>
               </li>
             ))}
+            <li>
+              <a
+                href={profile.cvPath}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-1 border-b border-current pb-0.5"
+              >
+                {t.nav.cv}
+                <ArrowUpRight className="size-3.5" />
+              </a>
+            </li>
           </ul>
         </nav>
-        <a
-          href={profile.cvPath}
-          target="_blank"
-          rel="noopener"
-          className="ml-1 inline-flex items-center gap-1 rounded-full bg-invert px-3.5 py-1.5 text-[13px] font-medium text-invert-ink transition-opacity hover:opacity-85"
-        >
-          {t.nav.cv}
-          <ArrowUpRight className="size-3.5" />
-        </a>
-        <ThemeToggle className="ml-1 size-8 shadow-none ring-1 ring-line" />
       </div>
     </header>
   );

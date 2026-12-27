@@ -1,56 +1,53 @@
 import { profile } from '@/content/profile';
 import { t } from '@/i18n/ui';
 import { RevealGroup, RevealItem } from '@/components/motion';
-import {
-  Container,
-  DownloadIcon,
-  MailIcon,
-  buttonStyles,
-} from '@/components/ui';
+import { ArrowUpRight, Container, DownloadIcon } from '@/components/ui';
 
+/** Close on the address itself, set as large as the page allows. */
 export function Contact() {
+  const [user, domain] = profile.email.split('@');
   return (
-    <section aria-labelledby="contact" className="py-20 sm:py-28">
+    <section aria-labelledby="contact" className="relative isolate pt-24 pb-16 sm:pt-36 sm:pb-24">
+      {/* Horizon: a wide nebula rising from the foot of the page. */}
+      <div aria-hidden="true" className="space-sky">
+        <div className="space-glow glow-violet right-[-15%] bottom-[-45%] left-[-15%] h-[110%]" />
+      </div>
       <Container>
-        <RevealGroup className="flex flex-col items-center text-center">
+        <RevealGroup>
           <RevealItem>
-            <h2
-              id="contact"
-              className="font-serif text-[clamp(2.75rem,6vw,4.25rem)] leading-none font-semibold tracking-[-0.015em] italic"
-            >
-              {t.contact.title}
+            <h2 id="contact" className="text-lg text-muted sm:text-xl">
+              {t.contact.lead}
             </h2>
           </RevealItem>
           <RevealItem>
-            <p className="mt-6 inline-flex font-bold items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-sm shadow-pill">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex size-2 rounded-full bg-green-500"></span>
-              </span>
-              {t.contact.status}
-            </p>
-          </RevealItem>
-          <RevealItem>
-            <p className="mx-auto mt-5 max-w-[46ch] leading-relaxed text-ink-soft text-pretty">
-              {t.contact.lead}
-            </p>
-          </RevealItem>
-          <RevealItem className="mt-8 flex items-center text-sm">
             <a
               href={`mailto:${profile.email}`}
-              className="flex items-center gap-2 underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink"
+              className="mt-6 block text-[clamp(1.9rem,6vw,6.25rem)] leading-none tracking-[-0.05em] wrap-break-word decoration-accent decoration-2 underline-offset-[0.12em] transition-colors hover:text-white hover:underline"
             >
-              <MailIcon />
-              {profile.email}
+              {user}
+              <wbr />@{domain}
             </a>
           </RevealItem>
-          <RevealItem className="mt-10 flex flex-wrap justify-center gap-3 sm:gap-4">
-            <a href={`mailto:${profile.email}`} className={buttonStyles.solid}>
-              <MailIcon />
-              {t.contact.email}
+          <RevealItem className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm">
+            <p className="inline-flex items-center gap-2 text-ink">
+              <span className="pulsar relative size-1.5 rounded-full bg-live text-live" />
+              {t.contact.status}
+            </p>
+            <a
+              href={profile.cvPath}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-1 text-ink-soft transition-colors hover:text-ink"
+            >
+              {t.contact.resume}
+              <ArrowUpRight className="size-3.5" />
             </a>
-            <a href={profile.cvPath} download className={buttonStyles.pill}>
-              <DownloadIcon />
+            <a
+              href={profile.cvPath}
+              download
+              className="inline-flex items-center gap-1.5 text-ink-soft transition-colors hover:text-ink"
+            >
+              <DownloadIcon className="size-3.5" />
               {t.contact.downloadCv}
             </a>
           </RevealItem>

@@ -9,31 +9,43 @@ export function Container({
   className?: string;
 }) {
   return (
-    <div className={`mx-auto w-full max-w-7xl px-4 sm:px-8 ${className}`}>
+    <div className={`mx-auto w-full max-w-360 px-5 sm:px-10 ${className}`}>
       {children}
     </div>
   );
 }
 
+/** Big left-aligned section heading with an optional note on the right. */
 export function SectionTitle({
   id,
   title,
+  meta,
   lead,
 }: {
   id?: string;
   title: string;
+  meta?: ReactNode;
   lead?: string;
 }) {
   return (
-    <div className="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
-      <h2
-        id={id}
-        className="font-serif text-[clamp(2.25rem,4.5vw,3.25rem)] leading-[1.05] font-medium tracking-[-0.01em] text-balance italic"
-      >
-        {title}
-      </h2>
+    <div className="mb-12 sm:mb-16">
+      <div className="flex items-end justify-between gap-6">
+        <h2
+          id={id}
+          className="text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.92] font-normal tracking-[-0.05em] text-balance"
+        >
+          {title}
+        </h2>
+        {meta && (
+          <p className="shrink-0 pb-2 font-mono text-xs text-muted sm:text-sm">
+            {meta}
+          </p>
+        )}
+      </div>
       {lead && (
-        <p className="mt-3 leading-relaxed text-muted text-pretty">{lead}</p>
+        <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted text-pretty">
+          {lead}
+        </p>
       )}
     </div>
   );
@@ -110,8 +122,8 @@ const pillBase =
   'inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-px active:translate-y-0';
 
 export const buttonStyles = {
-  pill: `${pillBase} bg-surface text-ink shadow-pill hover:shadow-card`,
-  solid: `${pillBase} bg-invert text-invert-ink shadow-pill`,
+  pill: `${pillBase} bg-surface text-ink ring-1 ring-line-strong hover:bg-surface-2`,
+  solid: `${pillBase} bg-invert text-invert-ink hover:bg-white`,
 };
 
 type IconProps = SVGProps<SVGSVGElement>;

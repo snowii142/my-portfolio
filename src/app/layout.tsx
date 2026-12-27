@@ -4,10 +4,13 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { MotionProvider } from '@/components/motion';
 import { SmoothScroll } from '@/components/SmoothScroll';
+import { Starfield } from '@/components/Starfield';
 import { fontVariables } from './fonts';
 import './globals.css';
 
-const boot = `try{var d=document.documentElement,s=null;try{s=localStorage.getItem("theme")}catch(e){}d.dataset.theme=s==="light"||s==="dark"?s:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion-ok")}catch(e){}`;
+// Runs before paint: opt in to reveal animations only when JS works and the
+// visitor has not asked for reduced motion.
+const boot = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion-ok")}catch(e){}`;
 
 const siteUrl = process.env.SITE_URL;
 
@@ -31,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
+      data-theme="dark"
       className={`${fontVariables} h-full antialiased`}
       suppressHydrationWarning
     >
@@ -38,12 +42,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
       <body className="relative isolate flex min-h-full flex-col">
-        <div
-          aria-hidden="true"
-          className="page-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-[90svh]"
-        />
         <MotionProvider>
           <SmoothScroll />
+          <Starfield density={260} />
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />

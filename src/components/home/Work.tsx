@@ -2,127 +2,114 @@ import Link from 'next/link';
 import { coverPath, otherWork, projects } from '@/content/projects';
 import { t } from '@/i18n/ui';
 import { MediaFrame } from '@/components/Media';
+import { StackCards } from '@/components/home/StackCards';
 import { RevealGroup, RevealItem } from '@/components/motion';
-import { ArrowRight, Container, SectionTitle } from '@/components/ui';
+import { ArrowUpRight, Container, SectionTitle } from '@/components/ui';
 
 export function Work() {
   return (
-    <section aria-labelledby="work" className="py-20 sm:py-28">
+    <section aria-labelledby="work" className="relative isolate pt-24 pb-20 sm:pt-36 sm:pb-28">
+      <div aria-hidden="true" className="space-sky">
+        <div className="space-glow glow-violet top-0 right-[-8%] h-[min(80svh,760px)] w-[60%]" />
+      </div>
       <Container>
         <RevealGroup>
           <RevealItem>
-            <SectionTitle id="work" title={t.work.title} lead={t.work.lead} />
+            <SectionTitle
+              id="work"
+              title={t.work.title}
+              meta={t.work.count(projects.length)}
+            />
           </RevealItem>
         </RevealGroup>
-        <RevealGroup
-          as="ul"
-          perItem
-          stagger={0.14}
-          className="grid gap-6 md:grid-cols-2 lg:gap-8"
-        >
-          {projects.map((project, index) => (
-            <RevealItem as="li" variant="card" key={project.slug}>
-              <Link
-                href={`/work/${project.slug}/`}
-                className="group flex h-full flex-col rounded-3xl bg-surface p-3 shadow-card ring-1 ring-line transition-[transform,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-lift"
-              >
-                <MediaFrame
-                  src={coverPath(project.slug)}
-                  alt={project.media.cover.alt}
-                  pendingLabel={t.image.pending}
-                  ratio="aspect-[16/10]"
-                  sizes="(min-width: 768px) 540px, 92vw"
-                  priority={index < 2}
-                  scroll
-                  device={project.media.device}
-                  className="rounded-[18px]"
-                />
-                <div className="flex flex-1 flex-col gap-2 px-3 pt-5 pb-3">
-                  <p className="font-mono text-xs text-muted tabular-nums">
-                    {project.years}
-                    <span className="mx-2 text-line-strong" aria-hidden="true">
-                      /
-                    </span>
-                    {project.domain}
-                  </p>
-                  <h3 className="text-xl font-semibold tracking-[-0.015em]">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-muted">{project.product}</p>
-                  <p className="mt-1 leading-relaxed text-ink-soft text-pretty">
-                    {project.summary}
-                  </p>
-                  <p className="mt-auto inline-flex items-center gap-1.5 pt-3 text-sm font-medium">
-                    <span className="underline decoration-line-strong underline-offset-4 transition-colors group-hover:decoration-ink">
-                      {t.work.viewCase}
-                    </span>
-                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                  </p>
-                </div>
-              </Link>
-            </RevealItem>
-          ))}
-        </RevealGroup>
 
-        <RevealGroup className="mt-20 sm:mt-24">
+        {/* Stacked cards: each sticks below the last, the next slides over it. */}
+        <StackCards className="flex flex-col gap-[14svh]">
+          {projects.map((project, index) => (
+            <li
+              key={project.slug}
+              data-stack-card=""
+              className="sticky top-24"
+            >
+              <div
+                data-stack-inner=""
+                className="relative overflow-hidden rounded-[28px] bg-surface shadow-[0_-20px_40px_-24px_rgb(0_0_0/0.85)] ring-1 ring-line"
+              >
+                <div
+                  data-stack-shade=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-10 bg-bg opacity-0"
+                />
+                <Link
+                  href={`/work/${project.slug}/`}
+                  className="group grid gap-6 p-5 sm:p-8 md:h-[min(72svh,620px)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.75fr)] md:items-center md:gap-10 lg:p-10"
+                >
+                  <div className="flex flex-col md:h-full">
+                    <p className="font-mono text-xs text-muted tabular-nums sm:text-sm">
+                      {String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+                    </p>
+                    <h3 className="mt-4 text-[clamp(1.9rem,3.4vw,3.25rem)] leading-[0.98] tracking-[-0.045em] text-balance">
+                      {project.title}
+                    </h3>
+                    <p className="mt-3 text-muted">
+                      {project.domain}, {project.years}
+                    </p>
+                    <p className="mt-5 hidden max-w-sm leading-relaxed text-ink-soft text-pretty md:block">
+                      {project.summary}
+                    </p>
+                    <p className="mt-6 inline-flex items-center gap-1.5 text-sm text-accent-soft md:mt-auto md:pt-8">
+                      <span className="underline decoration-accent/40 underline-offset-4 transition-colors group-hover:decoration-accent-soft">
+                        {t.work.viewCase}
+                      </span>
+                      <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </p>
+                  </div>
+                  <MediaFrame
+                    src={coverPath(project.slug)}
+                    alt={project.media.cover.alt}
+                    pendingLabel={t.image.pending}
+                    ratio="aspect-[16/10]"
+                    sizes="(min-width: 768px) 820px, 92vw"
+                    priority={index < 2}
+                    scroll
+                    device={project.media.device}
+                    className="rounded-2xl"
+                  />
+                </Link>
+              </div>
+            </li>
+          ))}
+        </StackCards>
+
+        <RevealGroup className="mt-28 grid gap-8 sm:mt-36 md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] md:gap-10">
           <RevealItem>
-            <h3 className="mb-8 text-center font-serif text-3xl font-medium italic">
+            <h3 className="text-2xl tracking-[-0.02em] md:text-right">
               {t.work.moreTitle}
             </h3>
           </RevealItem>
-          <RevealItem className="overflow-hidden rounded-3xl bg-surface shadow-card ring-1 ring-line">
-            <table className="w-full text-left text-sm">
-              <thead className="hidden border-b border-line text-muted sm:table-header-group">
-                <tr>
-                  <th scope="col" className="w-20 px-6 py-3.5 font-medium">
-                    {t.work.year}
-                  </th>
-                  <th scope="col" className="px-6 py-3.5 font-medium">
-                    {t.work.project}
-                  </th>
-                  <th
-                    scope="col"
-                    className="hidden px-6 py-3.5 font-medium lg:table-cell"
-                  >
-                    {t.work.builtWith}
-                  </th>
-                </tr>
-              </thead>
-              <RevealGroup
-                as="tbody"
-                perItem
-                stagger={0.09}
-                delay={0.15}
-                className="divide-y divide-line"
+          <RevealGroup as="ul" perItem stagger={0.08} className="border-t border-line">
+            {otherWork.map((item) => (
+              <RevealItem
+                as="li"
+                key={item.title}
+                className="grid gap-1 border-b border-line py-5 sm:grid-cols-[5rem_1fr] sm:gap-6 lg:grid-cols-[5rem_1fr_14rem]"
               >
-                {otherWork.map((item) => (
-                  <RevealItem
-                    as="tr"
-                    key={item.title}
-                    className="flex flex-col gap-1 px-5 py-4 transition-colors hover:bg-surface-2/60 sm:table-row sm:p-0"
-                  >
-                    <td className="font-mono text-xs text-muted tabular-nums sm:px-6 sm:py-4 sm:align-top sm:text-sm">
-                      {item.years}
-                    </td>
-                    <td className="sm:px-6 sm:py-4">
-                      <p className="font-medium text-ink">
-                        {item.title}
-                        <span className="font-normal text-muted">
-                          , {item.product}
-                        </span>
-                      </p>
-                      <p className="mt-1 max-w-xl leading-relaxed text-muted">
-                        {item.description}
-                      </p>
-                    </td>
-                    <td className="font-mono text-xs text-muted sm:hidden lg:table-cell lg:px-6 lg:py-4 lg:align-top">
-                      {item.stack.join(', ')}
-                    </td>
-                  </RevealItem>
-                ))}
-              </RevealGroup>
-            </table>
-          </RevealItem>
+                <p className="font-mono text-sm text-muted tabular-nums">{item.years}</p>
+                <div>
+                  <p className="text-ink">
+                    {item.title}
+                    <span className="text-muted">, {item.product}</span>
+                  </p>
+                  <p className="mt-1 max-w-xl leading-relaxed text-muted">
+                    {item.description}
+                  </p>
+                </div>
+                <p className="font-mono text-xs leading-relaxed text-faint sm:col-start-2 lg:col-start-auto lg:text-right">
+                  {item.stack.join(', ')}
+                </p>
+              </RevealItem>
+            ))}
+          </RevealGroup>
         </RevealGroup>
       </Container>
     </section>

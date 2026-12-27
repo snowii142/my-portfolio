@@ -26,7 +26,7 @@ export function CaseScreens({ project }: { project: Project }) {
   return (
     <section aria-labelledby="screens" className="py-16 sm:py-20">
       <Container>
-        <h2 id="screens" className={`mb-10 text-center ${caseH2} sm:text-4xl`}>
+        <h2 id="screens" className={`mb-10 ${caseH2}`}>
           {t.caseStudy.screens}
         </h2>
         <RevealGroup
