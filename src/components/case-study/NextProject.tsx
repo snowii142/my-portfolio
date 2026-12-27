@@ -11,10 +11,10 @@ export function NextProject({ project }: { project: Project }) {
       <Container>
         <Link
           href={`/work/${project.slug}/`}
-          className="group grid items-center gap-8 rounded-3xl bg-surface p-4 shadow-card ring-1 ring-line transition-[transform,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-lift sm:p-6 md:grid-cols-[1fr_1.2fr] md:p-8"
+          className="group grid items-center gap-8 rounded-3xl bg-surface p-4 ring-1 ring-line transition-[transform,background-color] duration-500 ease-out-expo hover:-translate-y-1 hover:bg-surface-2 sm:p-6 md:grid-cols-[1fr_1.2fr] md:p-8"
         >
           <div>
-            <p className="font-serif text-3xl leading-tight font-semibold italic sm:text-4xl">
+            <p className="text-[clamp(2rem,4vw,3.5rem)] leading-[0.95] tracking-[-0.045em]">
               {project.title}
             </p>
             <p className="mt-3 max-w-md leading-relaxed text-ink-soft">

@@ -1,6 +1,7 @@
 import type { Project } from '@/content/projects';
 import { t } from '@/i18n/ui';
-import { Container, Pills } from '@/components/ui';
+import { Container } from '@/components/ui';
+import { StackList } from '@/components/StackList';
 import { caseH2 } from './headings';
 
 const gridH2 = `${caseH2} mt-10 first:mt-0 lg:mt-0`;
@@ -28,7 +29,7 @@ export function CaseOverview({ project }: { project: Project }) {
       </ul>
 
       <h2 className={gridH2}>{c.stack}</h2>
-      <Pills items={project.stack} label={c.stack} />
+      <StackList items={project.stack} label={c.stack} />
     </Container>
   );
 }

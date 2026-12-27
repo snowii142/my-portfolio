@@ -1,15 +1,24 @@
 'use client';
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   MotionConfig,
   motion,
-  useMotionTemplate,
   useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from 'motion/react';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function MotionProvider({ children }: { children: ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
@@ -140,7 +149,7 @@ export function ReadingProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-ink"
+      className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-accent"
     />
   );
 }
@@ -148,27 +157,44 @@ export function ReadingProgress() {
 export function HeroParallax({
   children,
   className,
+  innerClassName,
 }: {
   children: ReactNode;
   className?: string;
+  /** Classes for the moving layer, e.g. to let it fill the section. */
+  innerClassName?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start start', 'end start'],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 220]);
-  const opacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
-  const blur = useTransform(scrollYProgress, [0.2, 0.8], [0, 6]);
-  const filter = useMotionTemplate`blur(${blur}px)`;
+  const layer = useRef<HTMLDivElement>(null);
+
+  // GSAP ScrollTrigger on the same ticker as Lenis, so opacity and position
+  // follow the smoothed scroll frame by frame and clamp at both ends.
+  useLayoutEffect(() => {
+    if (!layer.current || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: ref.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.4,
+        },
+      });
+      tl.to(layer.current, { y: 180, scale: 0.95, duration: 1 }, 0).to(
+        layer.current,
+        { opacity: 0, duration: 0.7 },
+        0,
+      );
+    }, ref);
+    return () => ctx.revert();
+  }, []);
 
   return (
     <div ref={ref} className={className}>
-      <motion.div style={reduce ? undefined : { y, opacity, scale, filter }}>
+      <div ref={layer} className={`will-change-[transform,opacity] ${innerClassName ?? ''}`}>
         {children}
-      </motion.div>
+      </div>
     </div>
   );
 }

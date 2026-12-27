@@ -1,56 +1,61 @@
 import { experience } from '@/content/profile';
 import { t } from '@/i18n/ui';
 import { RevealGroup, RevealItem } from '@/components/motion';
-import { Container, SectionTitle } from '@/components/ui';
+import { Container } from '@/components/ui';
 
 export function Experience() {
   return (
-    <section aria-labelledby="experience" className="py-20 sm:py-28">
-      <Container>
-        <div className="mx-auto max-w-3xl">
-          <RevealGroup>
-            <RevealItem>
-              <SectionTitle id="experience" title={t.experience.title} />
-            </RevealItem>
-          </RevealGroup>
-          <RevealGroup
-            as="ol"
-            stagger={0.12}
-            className="relative ml-1 flex flex-col gap-10 border-l border-line pl-8"
-          >
+    <section aria-labelledby="experience" className="py-24 sm:py-36">
+      <Container className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
+        <RevealGroup>
+          <RevealItem>
+            <h2
+              id="experience"
+              className="text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.92] font-normal tracking-[-0.05em]"
+            >
+              {t.experience.title}
+            </h2>
+          </RevealItem>
+        </RevealGroup>
+        <div>
+          <RevealGroup as="ol" perItem stagger={0.1} className="border-t border-line">
             {experience.map((job, i) => (
-              <RevealItem as="li" key={job.period} className="relative">
-                <span
-                  aria-hidden="true"
-                  className={`absolute top-1.5 -left-9.25 size-2.25 rounded-full ring-4 ring-bg ${
-                    i === 0 ? 'pulsar bg-ink text-ink' : 'bg-line-strong'
-                  }`}
-                />
-                <p className="font-mono text-sm text-muted tabular-nums">
+              <RevealItem
+                as="li"
+                key={job.period}
+                className="grid gap-x-8 gap-y-2 border-b border-line py-7 sm:grid-cols-[1fr_auto]"
+              >
+                <div>
+                  <p className="flex items-center gap-3 text-xl tracking-[-0.02em] sm:text-2xl">
+                    {i === 0 && (
+                      <span
+                        aria-hidden="true"
+                        className="pulsar relative size-2 shrink-0 rounded-full bg-accent-soft text-accent-soft"
+                      />
+                    )}
+                    {job.company}
+                  </p>
+                  <p className="mt-1 text-muted">{job.title}</p>
+                </div>
+                <p className="font-mono text-sm text-muted tabular-nums sm:pt-2 sm:text-right">
                   {job.period}
                 </p>
-                <p className="mt-1.5 text-lg font-semibold tracking-[-0.01em]">
-                  {job.title}
-                  <span className="font-normal text-muted">
-                    , {job.company}
-                  </span>
-                </p>
-                <p className="mt-2 leading-relaxed text-ink-soft text-pretty">
+                <p className="max-w-2xl leading-relaxed text-faint text-pretty sm:col-span-2">
                   {job.summary}
                 </p>
               </RevealItem>
             ))}
           </RevealGroup>
-          <dl className="mt-14 grid gap-6 rounded-3xl bg-surface p-6 text-sm shadow-card ring-1 ring-line sm:grid-cols-2 sm:p-8">
+          <dl className="grid gap-x-8 gap-y-6 border-b border-line py-7 text-sm sm:grid-cols-2">
             <div>
-              <dt className="font-medium">{t.experience.education}</dt>
-              <dd className="mt-1 leading-relaxed text-muted">
+              <dt className="text-ink">{t.experience.education}</dt>
+              <dd className="mt-1.5 leading-relaxed text-muted">
                 {t.experience.educationText}
               </dd>
             </div>
             <div>
-              <dt className="font-medium">{t.experience.languages}</dt>
-              <dd className="mt-1 leading-relaxed text-muted">
+              <dt className="text-ink">{t.experience.languages}</dt>
+              <dd className="mt-1.5 leading-relaxed text-muted">
                 {t.experience.languagesText}
               </dd>
             </div>

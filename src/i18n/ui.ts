@@ -1,8 +1,9 @@
 export const t = {
   nav: {
     work: 'Work',
-    about: 'About Me',
+    about: 'About',
     experience: 'Experience',
+    skills: 'Skills',
     contact: 'Contact',
     cv: 'Resume',
     home: 'Home',
@@ -17,15 +18,16 @@ export const t = {
     portraitAlt: 'Portrait of Pongsakorn Sornpetch',
   },
   work: {
-    title: 'My Work',
+    title: 'Latest work',
     lead: 'Eight systems I helped build and ship, from a state utility to resident apps and kiosks.',
     viewCase: 'Read case study',
     moreTitle: 'More projects',
+    count: (n: number) => `${n} case studies`,
     year: 'Year',
     project: 'Project',
     builtWith: 'Built with',
   },
-  about: { title: 'About Me' },
+  about: { title: 'About', more: 'More about how I work' },
   experience: {
     title: 'Experience',
     education: 'Education',
@@ -43,6 +45,7 @@ export const t = {
   },
   contact: {
     title: 'Get in touch',
+    resume: 'Resume',
     status: 'Open to work',
     lead: 'Open to frontend and full-stack roles. Email is the fastest way to reach me.',
     email: 'Email me',
