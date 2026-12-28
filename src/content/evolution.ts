@@ -25,8 +25,20 @@ export const eras: Era[] = [
     title: 'Maps, kiosks and client work',
     story:
       'Joined Forviz. Indoor maps with shortest-path wayfinding for malls and kiosks, a dealer map, a quotation service on AWS Lambda, and a feature UI for a browser game.',
-    work: ['Indoor Maps and Wayfinding Kiosks', 'A.P. Honda', 'BMW Leasing Thailand', 'Torn City'],
-    tools: ['React', 'Three.js', 'Google Maps', 'Next.js', 'Laravel', 'AWS Lambda'],
+    work: [
+      'Indoor Maps and Wayfinding Kiosks',
+      'A.P. Honda',
+      'BMW Leasing Thailand',
+      'Torn City',
+    ],
+    tools: [
+      'React',
+      'Three.js',
+      'Google Maps',
+      'Next.js',
+      'Laravel',
+      'AWS Lambda',
+    ],
   },
   {
     year: '2023',
@@ -34,7 +46,14 @@ export const eras: Era[] = [
     story:
       'Admin consoles for residential projects: dashboards across many projects, resident chat, content tools, and Go and gRPC services behind them.',
     work: ['Property Management Back Office', 'Visitor and Parking Access'],
-    tools: ['React-admin', 'MUI', 'Sendbird', 'Firebase Cloud Messaging', 'Go (Echo)', 'PostgreSQL'],
+    tools: [
+      'React-admin',
+      'MUI',
+      'Sendbird',
+      'Firebase Cloud Messaging',
+      'Go (Echo)',
+      'PostgreSQL',
+    ],
   },
   {
     year: '2024',
@@ -58,14 +77,21 @@ export const eras: Era[] = [
     story:
       'Frontend lead on a state utility’s grid-access portal: long validated wizards, digital signatures, PDF tooling, and Go services when the screen needed them.',
     work: ['Grid Access Platform', 'SDO'],
-    tools: ['Next.js 16', 'Tailwind CSS 4', 'Redux Toolkit', 'Keycloak', 'Go (Echo)', 'TypeScript'],
+    tools: [
+      'Next.js 16',
+      'Tailwind CSS 4',
+      'Redux Toolkit',
+      'Keycloak',
+      'Go (Echo)',
+      'TypeScript',
+    ],
   },
 ];
 
 /** Titles held, for the sliding roles strip. */
 export const roles = [
+  // 'Frontend Engineer',
+  'Web Developer',
   'Frontend Developer',
   'Full-Stack Developer',
-  'Frontend Engineer',
-  'Web Developer',
 ];
